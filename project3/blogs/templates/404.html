@@ -1,0 +1,11 @@
+{% extends 'blogs/base.html' %}
+
+{% block title %}Not found - {{ blog_site_name }}{% endblock %}
+
+{% block content %}
+<section class="form-page">
+  <h1>Page not found</h1>
+  <p class="lead">This post does not exist, or it may have been deleted.</p>
+  <p>Go back to the <a href="{% url 'blogs:home' %}">homepage</a>.</p>
+</section>
+{% endblock %}

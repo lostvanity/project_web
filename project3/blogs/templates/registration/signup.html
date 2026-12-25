@@ -1,0 +1,17 @@
+{% extends 'blogs/base.html' %}
+
+{% block title %}Create an account - {{ blog_site_name }}{% endblock %}
+
+{% block content %}
+<section class="form-page">
+  <h1>Create an account</h1>
+  <p class="lead">Signing up lets you publish and edit your own posts. Reading stays open to everyone.</p>
+
+  <form method="post" action="{% url 'signup' %}" novalidate>
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit" class="button">Sign up</button>
+    <a class="button ghost" href="{% url 'login' %}">I already have an account</a>
+  </form>
+</section>
+{% endblock %}

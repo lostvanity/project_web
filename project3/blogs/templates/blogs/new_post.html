@@ -1,0 +1,17 @@
+{% extends 'blogs/base.html' %}
+
+{% block title %}New post - {{ blog_site_name }}{% endblock %}
+
+{% block content %}
+<section class="form-page">
+  <h1>New post</h1>
+  <p class="lead">Write a title and the full text. The post will be published with your name as the owner.</p>
+
+  <form method="post" action="{% url 'blogs:new_post' %}" novalidate>
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit" class="button">Publish post</button>
+    <a class="button ghost" href="{% url 'blogs:home' %}">Cancel</a>
+  </form>
+</section>
+{% endblock %}

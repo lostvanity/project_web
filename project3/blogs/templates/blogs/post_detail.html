@@ -1,0 +1,33 @@
+{% extends 'blogs/base.html' %}
+{% load blog_tags %}
+
+{% block title %}{{ post.title }} - {{ blog_site_name }}{% endblock %}
+
+{% block content %}
+<article class="post">
+  <h1>{{ post.title }}</h1>
+  <p class="meta">
+    <time datetime="{{ post.date_added|date:'c' }}">{{ post.date_added|date:"F j, Y" }}</time>
+    <span class="dot">&middot;</span>
+    <span>by {{ post.owner.username }}</span>
+  </p>
+
+  <div class="post-body">
+    {{ post.text|render_post }}
+  </div>
+
+  <p class="actions">
+    {% if user.is_authenticated and user.id == post.owner.id %}
+      <a class="button" href="{% url 'blogs:edit_post' post.pk %}">Edit post</a>
+      <form action="{% url 'blogs:delete_post' post.pk %}" method="post" class="inline-form">
+        {% csrf_token %}
+        <button type="submit" class="button danger">Delete post</button>
+      </form>
+    {% elif user.is_authenticated %}
+      <span class="hint">You are signed in as {{ user.username }}, but this post belongs to {{ post.owner.username }}.</span>
+    {% endif %}
+  </p>
+
+  <p><a class="read-more" href="{% url 'blogs:home' %}">&larr; Back to all projects</a></p>
+</article>
+{% endblock %}

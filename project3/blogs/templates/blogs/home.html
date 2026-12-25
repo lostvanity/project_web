@@ -1,0 +1,42 @@
+{% extends 'blogs/base.html' %}
+{% load blog_tags %}
+
+{% block title %}Home - {{ blog_site_name }}{% endblock %}
+
+{% block content %}
+<section class="intro">
+  <h1>{{ blog_author_name }}</h1>
+  <p class="tagline">{{ blog_author_title }}</p>
+  <p>{{ blog_author_bio }}</p>
+
+  <div class="identity">
+    <span>Student ID <strong>{{ blog_student_id }}</strong></span>
+    <span>{{ blog_school }}</span>
+    <span>{{ blog_major }}</span>
+    <span>{{ blog_year }}</span>
+  </div>
+</section>
+
+<section class="posts">
+  <h2 class="section-title">Projects</h2>
+
+  {% if posts %}
+    <ul class="post-list">
+      {% for post in posts %}
+        <li class="post-item">
+          <h3><a href="{% url 'blogs:post_detail' post.pk %}">{{ post.title }}</a></h3>
+          <p class="meta">
+            <time datetime="{{ post.date_added|date:'c' }}">{{ post.date_added|date:"F j, Y" }}</time>
+            <span class="dot">&middot;</span>
+            <span>{{ post.owner.username }}</span>
+          </p>
+          <p class="excerpt">{{ post.text|excerpt:32 }}</p>
+          <p><a class="read-more" href="{% url 'blogs:post_detail' post.pk %}">Read the full write-up &rarr;</a></p>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p class="empty">No posts yet. {% if user.is_authenticated %}<a href="{% url 'blogs:new_post' %}">Write the first one.</a>{% endif %}</p>
+  {% endif %}
+</section>
+{% endblock %}

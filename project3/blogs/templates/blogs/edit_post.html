@@ -1,0 +1,17 @@
+{% extends 'blogs/base.html' %}
+
+{% block title %}Edit post - {{ blog_site_name }}{% endblock %}
+
+{% block content %}
+<section class="form-page">
+  <h1>Edit post</h1>
+  <p class="lead">Editing “{{ post.title }}”. Saving updates this same post.</p>
+
+  <form method="post" action="{% url 'blogs:edit_post' post.pk %}" novalidate>
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit" class="button">Save changes</button>
+    <a class="button ghost" href="{% url 'blogs:post_detail' post.pk %}">Cancel</a>
+  </form>
+</section>
+{% endblock %}

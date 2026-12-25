@@ -1,0 +1,17 @@
+{% extends 'blogs/base.html' %}
+
+{% block title %}Log in - {{ blog_site_name }}{% endblock %}
+
+{% block content %}
+<section class="form-page">
+  <h1>Log in</h1>
+  <p class="lead">You need to log in to publish or edit posts. Reading is always open to everyone.</p>
+
+  <form method="post" action="{% url 'login' %}" novalidate>
+    {% csrf_token %}
+    {{ form.as_p }}
+    <input type="hidden" name="next" value="{{ next }}">
+    <button type="submit" class="button">Log in</button>
+  </form>
+</section>
+{% endblock %}
